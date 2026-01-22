@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="page-title">Inshot</h3>
+
+<div class="carousel-wrapper">
+
+    <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+            {% for img in images %}
+            <div class="carousel-item {% if loop.first %}active{% endif %}">
+                <img src="{{ url_for('static', filename='images/' + img) }}" class="d-block w-100 carousel-img"
+                    data-bs-toggle="modal" data-bs-target="#imgModal{{loop.index}}" alt="Infographic">
+            </div>
+            <!--modal (zoom view)-->
+            <div class="modal fade" id="imgModal{{loop.index}}" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body text-center">
+                            <img src="{{url_for('static', filename='images/'+img)}}" class="img-fluid zoom-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ARROWS -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+</html>

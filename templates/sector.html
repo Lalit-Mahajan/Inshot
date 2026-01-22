@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends "base.html" %}
+
+{% block content %}
+<h3 class="mb-4">{{ selected_sector }} Sector</h3>
+<div class="row">
+    {% for img in images %}
+    <div class="col-md-4 mb-3">
+        <img src="{{ url_for('static',
+             filename='sector_images/' + folder + '/' + img) }}" class="img-fluid rounded shadow-sm">
+    </div>
+    {% else %}
+    <p>No images available for this sector.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+
+</html>
