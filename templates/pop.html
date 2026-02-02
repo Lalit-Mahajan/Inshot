@@ -8,22 +8,22 @@
 </head>
 
 <body>
-
     <div class="modal fade show" style="display:block; background:rgba(0,0,0,0.5);">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
 
+                <!-- HEADER -->
                 <div class="modal-header">
-                    <h5 class="modal-title"><b>Select Sector</b></h5>
+                    <h5 class="modal-title fw-bold">Select Sector</h5>
                 </div>
 
+                <!-- BODY -->
                 <div class="modal-body" style="max-height:65vh; overflow-y:auto;">
-
-                    <!-- IMPORTANT: accordion ID -->
                     <div class="accordion" id="sectorAccordion">
 
                         {% for cat, data in categories.items() %}
-                        {% set safe_id = 'cat' ~ loop.index %}
+                        {% set cat_index = loop.index %}
+                        {% set safe_id = 'cat' ~ cat_index %}
 
                         <div class="accordion-item">
 
@@ -35,16 +35,15 @@
                                 </button>
                             </h2>
 
-                            <div id="{{ safe_id }}" class="accordion-collapse collapse"
-                                data-bs-parent="#sectorAccordion">
-
+                            <div id="{{ safe_id }}" class="accordion-collapse collapse">
                                 <div class="accordion-body">
 
                                     {% for s in data['items'] %}
-                                    <div class="form-check mb-1">
-                                        <input class="form-check-input" type="radio"
-                                            onclick="location.href='/sector/{{ s.name }}'">
-                                        <label class="form-check-label">
+                                    <div class="form-check d-flex align-items-center mb-2">
+                                        <input class="form-check-input sector-check me-2" type="checkbox"
+                                            id="chk-{{ cat_index }}-{{ loop.index }}" value="{{ s.name }}">
+
+                                        <label class="form-check-label" for="chk-{{ cat_index }}-{{ loop.index }}">
                                             {{ s.name }}
                                         </label>
                                     </div>
@@ -52,12 +51,17 @@
 
                                 </div>
                             </div>
-
                         </div>
                         {% endfor %}
 
                     </div>
+                </div>
 
+                <!-- FOOTER -->
+                <div class="modal-footer">
+                    <button class="btn btn-primary px-4" onclick="submitSectors()">
+                        Continue
+                    </button>
                 </div>
 
             </div>
@@ -65,6 +69,29 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function submitSectors() {
+            const selected = [];
+
+            document.querySelectorAll(".sector-check:checked").forEach(cb => {
+                selected.push(cb.value);
+            });
+
+            if (selected.length === 0) {
+                alert("Please select at least one sector");
+                return;
+            }
+
+            fetch("/save-sectors", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sectors: selected })
+            }).then(() => {
+                window.location.href = "/all-sectors";
+            });
+        }
+    </script>
 </body>
 
 </html>

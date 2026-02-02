@@ -4,15 +4,17 @@
 
 {% block content %}
 <h3 class="mb-4">{{ selected_sector }} Sector</h3>
-<div class="row">
-    {% for img in images %}
-    <div class="col-md-4 mb-3">
-        <img src="{{ url_for('static',
-             filename='sector_images/' + folder + '/' + img) }}" class="img-fluid rounded shadow-sm">
+<div class="sector-images-wrapper">
+    <div class="sector-image-grid">
+        {% for img in images %}
+        <div class="sector-image-item">
+            <img src="{{url_for('static',
+            filename='sector_images/' + folder + '/' + img)}}" alt="{{selected_sector}}">
+        </div>
+        {%else%}
+        <p>No images available for this sector.</p>
+        {%endfor%}
     </div>
-    {% else %}
-    <p>No images available for this sector.</p>
-    {% endfor %}
 </div>
 {% endblock %}
 

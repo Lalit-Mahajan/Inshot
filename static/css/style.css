@@ -161,3 +161,48 @@ body {
         width: 14%;
     }
 }
+
+/* sector_images 2 row scroll */
+.sector-images-wrapper {
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.sector-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 28px;
+    row-gap: 18px;
+    align-items: start;
+}
+
+.sector-image-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sector-image-item img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    display: block;
+    border-radius: 10px;
+}
+
+/* .sector-image-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+
+.sector-image-card img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 10px;
+} */

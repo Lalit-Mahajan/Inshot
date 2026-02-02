@@ -32,6 +32,12 @@
                 </a>
 
                 <div class="sidebar-search mb-3">
+                    <div class="d-grid mb-3">
+                        <a href="/all-sectors" class="btn btn-sm btn-outline-light">
+                            My Sectors
+                        </a>
+                    </div>
+
                     <input type="text" id="sectorSearch" class="form-control form-control-sm"
                         placeholder="Search sector...." onkeyup="filterSectors()">
                 </div>
@@ -71,13 +77,24 @@
 
             <!-- RIGHT CONTENT -->
             <div class="col-md-10 p-4">
+                <!-- TOP NAVBAR -->
+                <nav class="navbar navbar-light bg-white shadow-sm rounded mb-3 px-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="fw-bold text-primary">
+                            <i class="bi bi-person-circle me-1"></i>
+                            {{ session.username }}
+                        </span>
+                    </div>
 
-                <!-- TOP BAR -->
-                <div class="d-flex justify-content-end mb-3">
-                    <a href="/logout" class="btn btn-outline-danger btn-sm">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                </div>
+                    <div class="d-flex gap-2">
+                        <a href="/home" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-house"></i> Home
+                        </a>
+                        <a href="/logout" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+                </nav>
 
                 {% block content %}{% endblock %}
             </div>

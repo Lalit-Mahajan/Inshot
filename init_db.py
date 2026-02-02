@@ -11,6 +11,15 @@ cur.execute("""
    )
  """)
 
+cur.execute("""
+CREATE TABLE IF NOT EXISTS user_sectors(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT,
+    sector TEXT
+)
+""")
+
+
 users = [
 ("Hetavi Shah","HS@18jun07"),
 ("Aryan Hiremath","AH@14jun05"),
